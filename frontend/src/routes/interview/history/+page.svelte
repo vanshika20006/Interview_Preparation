@@ -2,6 +2,7 @@
   import { onMount } from 'svelte';
   import { goto } from '$app/navigation';
   import { getAccessToken } from '$lib/auth';
+  import { API_BASE_URL } from '$lib/config';
 
   interface Interview {
     id: string;
@@ -24,7 +25,7 @@
     }
 
     try {
-      const res = await fetch('/api/interviews', {
+      const res = await fetch(API_BASE_URL + '/api/interviews', {
         headers: { Authorization: `Bearer ${token}` }
       });
       if (res.ok) {

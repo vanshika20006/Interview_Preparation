@@ -1,6 +1,7 @@
 <script lang="ts">
   import { goto } from '$app/navigation';
   import { saveTokens } from '$lib/auth';
+  import { API_BASE_URL } from '$lib/config';
 
   let email = '';
   let password = '';
@@ -11,7 +12,7 @@
     error = '';
 
     try {
-      const response = await fetch('/api/auth/login', {
+      const response = await fetch(API_BASE_URL + '/api/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password })

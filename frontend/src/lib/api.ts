@@ -1,6 +1,7 @@
 import { getAccessToken, clearTokens } from './auth';
+import { API_BASE_URL } from './config';
 
-const API_BASE = '/api';
+const API_BASE = `${API_BASE_URL}/api`;
 
 interface ApiOptions {
   method?: string;

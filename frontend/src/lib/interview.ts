@@ -1,4 +1,5 @@
 import { getAccessToken } from './auth';
+import { API_BASE_URL } from './config';
 
 export interface Question {
   id: string;
@@ -98,7 +99,7 @@ export function getQuestionsForTopic(topic: string, difficulty: string, count: n
 export async function startInterviewSession(topic: string, difficulty: string, questionCount: number): Promise<{ id: string; questions: Question[] }> {
   const token = getAccessToken();
   try {
-    const res = await fetch('/api/interviews', {
+    const res = await fetch(API_BASE_URL + '/api/interviews', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -124,7 +125,7 @@ export async function startInterviewSession(topic: string, difficulty: string, q
 export async function submitAnswers(sessionId: string, answers: { questionId: string; answer: string }[]): Promise<InterviewResult> {
   const token = getAccessToken();
   try {
-    const res = await fetch(`/api/interviews/${sessionId}/submit`, {
+    const res = await fetch(`${API_BASE_URL}/api/interviews/${sessionId}/submit`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

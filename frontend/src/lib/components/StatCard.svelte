@@ -99,4 +99,3 @@
     margin-top: 0.15rem;
   }
 </style>
-</write_to_file>

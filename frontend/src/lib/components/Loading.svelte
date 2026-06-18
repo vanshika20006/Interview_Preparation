@@ -33,4 +33,3 @@
     font-size: 0.9rem;
   }
 </style>
-</write_to_file>

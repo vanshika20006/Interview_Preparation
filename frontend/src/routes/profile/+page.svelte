@@ -3,6 +3,7 @@
   import { goto } from '$app/navigation';
   import { getAccessToken } from '$lib/auth';
   import { user } from '$lib/stores';
+  import { API_BASE_URL } from '$lib/config';
 
   let name = '';
   let email = '';
@@ -20,7 +21,7 @@
     }
 
     try {
-      const res = await fetch('/api/auth/me', {
+      const res = await fetch(API_BASE_URL + '/api/auth/me', {
         headers: { Authorization: `Bearer ${token}` }
       });
 
@@ -47,7 +48,7 @@
 
     try {
       const token = getAccessToken();
-      const res = await fetch('/api/auth/profile', {
+      const res = await fetch(API_BASE_URL + '/api/auth/profile', {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -148,7 +149,7 @@
       <h3>Account Information</h3>
       <div class="info-row">
         <span class="info-label">User ID</span>
-        <span class="info-value">{user?.userId || '—'}</span>
+        <span class="info-value">{$user?.userId || '—'}</span>
       </div>
       <div class="info-row">
         <span class="info-label">Member Since</span>

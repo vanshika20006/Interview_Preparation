@@ -77,4 +77,3 @@
     background: #4f46e5;
   }
 </style>
-</write_to_file>

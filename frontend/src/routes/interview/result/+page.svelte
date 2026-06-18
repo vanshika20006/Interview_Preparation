@@ -4,6 +4,7 @@
   import { page } from '$app/stores';
   import { getAccessToken } from '$lib/auth';
   import type { InterviewResult } from '$lib/interview';
+  import { API_BASE_URL } from '$lib/config';
 
   let result: InterviewResult | null = null;
   let loading = true;
@@ -41,7 +42,7 @@
   async function fetchResult(id: string) {
     try {
       const token = getAccessToken();
-      const res = await fetch(`/api/interviews/${id}/result`, {
+      const res = await fetch(`${API_BASE_URL}/api/interviews/${id}/result`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       if (res.ok) {

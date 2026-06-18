@@ -3,6 +3,7 @@
   import { goto } from '$app/navigation';
   import { getAccessToken } from '$lib/auth';
   import { user, userProgress, levelInfo, addXP, toast } from '$lib/stores';
+  import { API_BASE_URL } from '$lib/config';
 
   let stats = {
     totalInterviews: 0,
@@ -37,7 +38,7 @@
     }
 
     try {
-      const res = await fetch('/api/auth/me', {
+      const res = await fetch(API_BASE_URL + '/api/auth/me', {
         headers: { Authorization: `Bearer ${token}` }
       });
       if (!res.ok) {
@@ -52,7 +53,7 @@
 
     // Try to fetch stats from API, fall back to placeholder
     try {
-      const res = await fetch('/api/dashboard/stats', {
+      const res = await fetch(API_BASE_URL + '/api/dashboard/stats', {
         headers: { Authorization: `Bearer ${token}` }
       });
       if (res.ok) {

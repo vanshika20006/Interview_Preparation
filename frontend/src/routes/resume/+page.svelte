@@ -2,6 +2,7 @@
   import { onMount } from 'svelte';
   import { goto } from '$app/navigation';
   import { getAccessToken } from '$lib/auth';
+  import { API_BASE_URL } from '$lib/config';
 
   let dragOver = false;
   let selectedFile: File | null = null;
@@ -71,7 +72,7 @@
       const formData = new FormData();
       formData.append('resume', selectedFile);
 
-      const res = await fetch('/api/resume/upload', {
+      const res = await fetch(API_BASE_URL + '/api/resume/upload', {
         method: 'POST',
         headers: {
           Authorization: `Bearer ${token}`

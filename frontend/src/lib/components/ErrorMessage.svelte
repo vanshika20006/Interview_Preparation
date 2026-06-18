@@ -45,4 +45,3 @@
     background: #fef2f2;
   }
 </style>
-</write_to_file>

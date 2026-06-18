@@ -1,6 +1,7 @@
 import { writable, derived } from 'svelte/store';
 import { getAccessToken, clearTokens } from './auth';
 import { browser } from '$app/environment';
+import { API_BASE_URL } from './config';
 
 export interface User {
   userId: string;
@@ -141,7 +142,7 @@ export async function fetchUser(): Promise<User | null> {
   if (!token) return null;
 
   try {
-    const res = await fetch('/api/auth/me', {
+    const res = await fetch(API_BASE_URL + '/api/auth/me', {
       headers: { Authorization: `Bearer ${token}` }
     });
     if (!res.ok) {
