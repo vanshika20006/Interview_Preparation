@@ -12,10 +12,4 @@ services:
       - key: JWT_ISSUER
         value: interviewaceai
       - key: DB_DSN
-        fromDatabase:
-          name: interviewaceai-db
-          property: connectionString
-
-databases:
-  - name: interviewaceai-db
-    plan: free
+        sync: false
